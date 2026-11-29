@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+dist/
+
+# Environment variables
+.env
+*.db
+
+# System files
+.bash_history
+.codeium/
+.copilot/
+.devin-shared/
+.devin/
+.gitconfig
+.packettracer
+.thumbnails/
+.vscode-shared/
+
+# Images
+"Final Project A Full-Stack CRUD Web App, Live on the Web"
+
+# IDE
+.vscode/
+.idea/
