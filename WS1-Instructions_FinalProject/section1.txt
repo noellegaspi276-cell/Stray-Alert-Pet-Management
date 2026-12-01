@@ -1,0 +1,11 @@
+SECTION 1
+Overview and requirements at a glance
+Area	Minimum requirement
+Data	Your existing Database project, exported as db_project.sql. One major table from it gets full CRUD; its lookup tables are only read (dropdowns, names in the list).
+Front end	React (Vite). List page with search, a detail view, an Add form, an Edit form, and delete with confirmation. Responsive down to 360 px wide.
+Back end	Node + Express REST API with 5 routes for the major table (Section 4), correct status codes, JSON responses.
+Database	Your Database project, converted from MySQL to PostgreSQL and hosted on Supabase (Section 6). The original export database/db_project.sql and the converted database/supabase_schema.sql in the repo.
+Security	Placeholders (?) in every query, secrets in .env only, validation in the browser and on the server, no raw HTML rendering of user input.
+Hosting	A public URL that works during the defense, connected to the hosted database.
+Documentation	README and individual reflection.
+Not allowed: PHP, Firebase, using Supabase's client library (supabase-js) instead of your own Express API, low-code app builders, or templates that hide the CRUD code. You must be able to explain every route and component you submit.

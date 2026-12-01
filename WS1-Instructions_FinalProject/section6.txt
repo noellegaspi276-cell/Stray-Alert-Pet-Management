@@ -1,0 +1,177 @@
+SECTION 6 · TUTORIAL
+Hosting: Vercel + Supabase
+About 2–3 hours
+Database changes from MySQL to PostgreSQL
+By the end, your React app and your Express API each have a .vercel.app URL, and the API reads and writes your Database project's data in Supabase.
+
+1 · Vercel project: client
+React build at https://your-app.vercel.app
+2 · Vercel project: server
+Express API at https://your-api.vercel.app/api/…
+3 · Supabase
+PostgreSQL database. Only Express talks to it.
+Supabase is your database, not your back end. Keep all CRUD in your Express routes, with your own validation (SR3). Do not use @supabase/supabase-js or the Supabase anon key in React. The project is graded on the API you write.
+
+Watch
+(there is a video here tell me if you want or can read the youtube link or tell me if should i describe it tou you)
+Deploy React + Express + PostgreSQL on Vercel
+Deploy React + Express + PostgreSQL on Vercel
+The whole setup from start to finish · watch this first · or open on YouTube
+Main
+(there is a video here tell me if you want or can read the youtube link or tell me if should i describe it tou you)
+Connect to Supabase PostgreSQL with Node.js
+Connect to Supabase PostgreSQL with Node.js
+The pg library and connection pooling (uses TypeScript; the ideas are the same in JS) · or open on YouTube
+Main
+How to Find Your Supabase Connection String (2026)
+Short · use when you reach Step 1
+Optional
+How to Deploy a Vite React App on Vercel (Step by Step)
+Short · use when you reach Step 5
+Optional
+The videos may use slightly different folder names or a vercel.json file. Follow the steps on this page for this course; use the videos to see the screens.
+
+Step 1 · Create the Supabase project
+Sign up at supabase.com (GitHub login is fine) → New project. Choose the region nearest the Philippines (e.g. Singapore). Write the database password in a safe place. You need it later and Supabase won't show it again.
+When the project is ready, click Connect at the top. Under Transaction pooler (port 6543), copy the URI. It looks like:
+postgresql://postgres.abcdxyz:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres
+Replace [YOUR-PASSWORD] with your password. This whole line is your DATABASE_URL. Treat it like a password.
+Why the transaction pooler? On Vercel your API runs as a serverless function that opens many short connections. Supabase recommends the shared pooler in transaction mode for exactly that case.
+
+Step 2 · Convert your Database project from MySQL to PostgreSQL
+Supabase runs PostgreSQL, so your MySQL CREATE TABLE statements need small changes. Recreate only your tables (structure) by hand, then import the data as CSV.
+
+MySQL (your Database project)	PostgreSQL (Supabase)
+id INT AUTO_INCREMENT PRIMARY KEY	id SERIAL PRIMARY KEY
+`backticks` around names	No quotes (use lowercase snake_case names)
+status ENUM('lost','found')	status VARCHAR(20) CHECK (status IN ('lost','found'))
+DATETIME	TIMESTAMP
+TINYINT(1) / BOOLEAN	BOOLEAN
+INT(11), DOUBLE	INT, DOUBLE PRECISION
+ON UPDATE CURRENT_TIMESTAMP	Remove; set updated_at = NOW() in your UPDATE route
+ENGINE=InnoDB DEFAULT CHARSET=…	Remove
+Triggers, stored procedures	Move the logic into Express
+sql
+database/supabase_schema.sql (example)
+Copy
+CREATE TABLE categories (
+  id   SERIAL PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE
+);
+CREATE TABLE items (
+  id            SERIAL PRIMARY KEY,
+  title         VARCHAR(100) NOT NULL,
+  description   TEXT,
+  category_id   INT NOT NULL REFERENCES categories(id),
+  status        VARCHAR(10) NOT NULL CHECK (status IN ('lost', 'found', 'claimed')),
+  date_reported DATE NOT NULL,
+  created_at    TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at    TIMESTAMP NOT NULL DEFAULT NOW()
+);
+-- Lock the tables from Supabase's public Data API; Express still has full access
+ALTER TABLE categories ENABLE ROW LEVEL SECURITY;
+ALTER TABLE items      ENABLE ROW LEVEL SECURITY;
+In Supabase, open SQL Editor → paste your converted schema → Run. Save the same SQL in your repo as database/supabase_schema.sql.
+Export each table's data from MySQL as CSV (MySQL Workbench: right-click the table → Table Data Export Wizard → CSV). Make sure the CSV's header names match your new column names.
+In Supabase Table Editor, open each table → Insert → Import data from CSV. Import lookup tables first (e.g. categories), then the major table, so the foreign keys exist.
+Because the CSV included the id values, reset each table's counter, or the next Add will fail with "duplicate key":
+sql
+run once per table after importing
+Copy
+SELECT setval(pg_get_serial_sequence('items', 'id'), (SELECT MAX(id) FROM items));
+SELECT setval(pg_get_serial_sequence('categories', 'id'), (SELECT MAX(id) FROM categories));
+Step 3 · Switch Express from mysql2 to pg
+In server/: npm uninstall mysql2 then npm install pg. Put your DATABASE_URL in server/.env. You can develop locally against Supabase directly, so you don't need PostgreSQL installed.
+
+js
+server/db.js
+Copy
+import pg from "pg";
+import "dotenv/config";
+export const pool = new pg.Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },   // Supabase requires an encrypted connection
+  max: 3,                               // keep it small on serverless
+});
+Then change every route. The logic stays the same; only these patterns change:
+
+mysql2 (Week 16–17)	pg (Supabase)
+const [rows] = await pool.execute(sql, [a, b])	const { rows } = await pool.query(sql, [a, b])
+WHERE id = ?	WHERE id = $1 (then $2, $3… in order)
+result.insertId after INSERT	Add RETURNING * to the INSERT and use rows[0]
+result.affectedRows === 0 → 404	result.rowCount === 0 → 404
+LIKE (not case-sensitive)	ILIKE for case-insensitive search
+js
+server/index.js · POST and PUT with pg
+Copy
+app.post("/api/items", async (req, res) => {
+  const errors = validateItem(req.body);
+  if (errors.length) return res.status(400).json({ error: "Please fix the highlighted fields", errors });
+  const { title, description, category_id, status, date_reported } = req.body;
+  try {
+    const { rows } = await pool.query(
+      `INSERT INTO items (title, description, category_id, status, date_reported)
+       VALUES ($1, $2, $3, $4, $5)
+       RETURNING *`,
+      [title, description || null, category_id, status, date_reported]
+    );
+    res.status(201).json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Could not save the item" });
+  }
+});
+app.put("/api/items/:id", async (req, res) => {
+  // …same validation and ID check as Week 17…
+  const result = await pool.query(
+    `UPDATE items
+     SET title = $1, description = $2, category_id = $3, status = $4,
+         date_reported = $5, updated_at = NOW()
+     WHERE id = $6
+     RETURNING *`,
+    [title, description || null, category_id, status, date_reported, req.params.id]
+  );
+  if (result.rowCount === 0) return res.status(404).json({ error: "Item not found" });
+  res.json(result.rows[0]);
+});
+Run the app locally and test all of CRUD before you deploy anything.
+
+Step 4 · Prepare Express for Vercel
+Vercel runs Express without a config file: it finds the file that exports your app. Make two changes at the bottom of server/index.js, and add CORS so your React site may call the API.
+
+js
+server/index.js
+Copy
+import cors from "cors";            // npm install cors
+app.use(express.json());
+app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+// …all your routes…
+// Run a normal server on your laptop; on Vercel, export the app instead
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log(`API running at http://localhost:${PORT}`));
+}
+export default app;
+Push to GitHub. Check that server/.env is not in the repo.
+On vercel.com, sign in with GitHub → Add New → Project → import your repo.
+Set Root Directory to server. Vercel should detect Express.
+Under Environment Variables add DATABASE_URL (the pooler URI from Step 1). Click Deploy.
+Open https://your-api.vercel.app/api/items. You should see your rows as JSON. Copy this base URL.
+Step 5 · Deploy the React client
+js
+client/src/api.js · first line
+Copy
+// Online: the Vercel API URL. Locally: falls back to your laptop's Express.
+const API = (import.meta.env.VITE_API_URL || "http://localhost:3000") + "/api";
+Push the change. In Vercel: Add New → Project → the same repo again.
+Set Root Directory to client. Vercel detects Vite (build: npm run build, output: dist).
+Add the environment variable VITE_API_URL = your API URL from Step 4, without a trailing slash or /api. Deploy.
+Copy the client URL (e.g. https://your-app.vercel.app). Go back to the server project → Settings → Environment Variables → add CLIENT_URL = that URL → Redeploy the server.
+Open the client URL and test all of CRUD on the live site.
+json
+client/vercel.json (only if you use React Router)
+Copy
+{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+Without it, refreshing a page like /items/5 on the live site shows Vercel's 404.
+
+Keep your database awake. Supabase pauses Free projects after a week of low activity. Use your app at least every few days, and check the Supabase dashboard the day before your defense. If it says Paused, click Resume project and wait a few minutes.

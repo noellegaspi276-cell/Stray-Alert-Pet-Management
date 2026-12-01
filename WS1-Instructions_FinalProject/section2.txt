@@ -1,0 +1,34 @@
+SECTION 2
+Start from your Database project
+You are not designing a new database. Your web app uses the schema and data your group already built and submitted in your Database course.
+
+Step 1 · Pick the major table
+From your existing schema, choose the table that is the "main thing" your system manages: the table users would add rows to every day. That table gets full CRUD. The tables it points to (foreign keys) become dropdowns and are only read.
+
+Database project	Major table (full CRUD)	Supporting tables (read only)
+Lost & Found (class example)	items	categories
+Library system	books	authors, genres
+Clinic records	appointments	doctors, services
+Store inventory	products	suppliers, categories
+Barangay services	document_requests	document_types, residents
+Usually it's the table with the most columns and foreign keys, not a lookup table like categories or status. Not sure? Ask in Classroom before you build.
+
+Step 2 · Export your Database project
+Export the whole database (structure and data) into your repo as database/db_project.sql. This is the record of your original project; in Section 6 you convert it for Supabase.
+
+bash
+Terminal · inside your repo folder
+Copy
+mysqldump -u root -p --routines=false --triggers=false your_db_name > database/db_project.sql
+Prefer a GUI? In MySQL Workbench: Server → Data Export → tick your schema → Dump Structure and Data → Export to Self-Contained File. In phpMyAdmin: select the database → Export → SQL.
+
+Step 3 · Quick check of the major table
+Most Database projects already pass this. Fix only what's missing.
+
+It has an auto-increment primary key.
+It has at least 5 editable columns, so the forms have real work to do.
+At least one column is required and at least one has a fixed set of values (ENUM or a foreign key), so validation has something to check.
+It has at least 15 realistic rows. If your project only had a few test rows, add more. No "test1, asdf".
+Changing the schema is allowed, but write it down. Building the pages often shows a missing column or a wrong type. Change it in database/supabase_schema.sql, and list every change and the reason in your README under Changes from the Database project.
+
+Use the lookup tables. If your major table has a foreign key, the Add/Edit form should show a dropdown filled from GET /api/<lookup>, and the list should show the lookup's name (via JOIN), not the raw ID.

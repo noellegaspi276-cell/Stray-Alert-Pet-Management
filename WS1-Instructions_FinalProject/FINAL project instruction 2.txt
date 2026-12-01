@@ -1,0 +1,29 @@
+WS1 · Week 18 · Final Project
+Final Project: A Full-Stack CRUD Web App, Live on the Web
+Use the database your group already built in your Database course. Take its major table and build a complete web app around it: list, view, add, edit, and delete records through a React front end, an Express API, and a MySQL database. Then put it online so anyone with the link can use it. You'll demo the hosted version, not localhost.
+
+Points: 100
+Stack: React · Node/Express · Supabase
+Due: [day, date, time]
+Defense: Week 18 · Nov 30 – Dec 4
+Submit: Google Classroom
+0 of 13 checklist items done
+1 · Overview
+2 · Your DB project
+3 · Features
+4 · API
+5 · Security
+6 · Hosting
+7 · Deliverables
+8 · Defense
+9 · Rubric
+10 · Checklist
+The project in one paragraph
+Your group builds a web app on top of one major table from your Database project. Users can Create, Read, Update, and Delete records in that table through forms and lists in the browser. Every request goes React → Express → MySQL, uses safe SQL, and is checked on the server. The finished app runs on the internet at a public URL, and your code lives in a GitHub repository with a README.
+
+Builds on
+Week 14 design package, Week 16 Express + React, Week 17 forms, validation, security, and testing.
+New this week
+Moving your database to Supabase (PostgreSQL), deploying on Vercel, and environment variables in the cloud.
+Groups
+Same group as your Database project. One member submits the group links; every member submits their own reflection.

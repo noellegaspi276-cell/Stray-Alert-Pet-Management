@@ -1,0 +1,19 @@
+SECTION 4
+API contract
+Replace items with your table name. Use plural nouns, no verbs in URLs.
+
+Method	Route	Purpose	Success	Errors
+GET	/api/items	List (may accept ?q= and filters)	200 + array	500
+GET	/api/items/:id	One record	200 + object	404, 500
+POST	/api/items	Create	201 + new record	400, 500
+PUT	/api/items/:id	Update	200 + updated record	400, 404, 500
+DELETE	/api/items/:id	Delete	204, no body	404, 500
+GET	/api/<lookup>	Dropdown options	200 + array	500
+Error response shape (same as Week 17)
+json
+Response: 400 Bad Request
+Copy
+{
+  "error": "Please fix the highlighted fields",
+  "errors": ["Title is required", "Date reported cannot be in the future"]
+}

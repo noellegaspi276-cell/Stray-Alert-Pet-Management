@@ -1,0 +1,13 @@
+SECTION 5
+Security and code-quality requirements
+These come straight from Week 17. In the defense, expect to be asked to show each one in your code.
+
+ID	Requirement
+SR1	Every SQL statement uses pool.query(sql, [values]) with $1, $2 placeholders. No string-built SQL anywhere.
+SR2	Database credentials live in environment variables. .env is in .gitignore; .env.example (no real values) is committed.
+SR3	Server-side validation runs on every POST and PUT, even if the browser already checked.
+SR4	No dangerouslySetInnerHTML with user data. React's normal {value} output only.
+SR5	Errors to the user are short and generic; details go to the server log (console.error), never into the response.
+SR6	The ID in /:id is checked to be a positive whole number before it reaches SQL.
+SR7	The deployed database user is not shared publicly, and the password is not the same as any personal account.
+Code quality: components split by job (page, table, row, form, search), one api.js for all fetch calls, meaningful names, no leftover console.log spam, and commits from every group member in the Git history.

@@ -1,0 +1,21 @@
+WHAT YOU'LL BUILD
+Using your Database project (same group), choose ONE major table and build a web app with full CRUD: list with search, view, add, edit, and delete. Use React for the front end and Node/Express for the API.
+
+HOSTING
+Your database moves to Supabase (PostgreSQL) and your app is deployed on Vercel. The spec has a step-by-step tutorial with videos. Please read Section 6 before you start.
+
+WHAT TO SUBMIT (here in Classroom)
+1. Live URL of your app (one per group)
+2. GitHub repository link with a complete README (one per group)
+3. Individual reflection, 200–300 words (EVERY member)
+
+IMPORTANT DATES
+• Submission deadline: to be updated
+• Project defense: Week 18 (Nov 30 – Dec 4), about 12 minutes per group. Every member must be able to explain the code.
+• Project defense === Final exam
+
+REMINDERS
+• Demo the HOSTED version, not localhost.
+• Never post your database password or .env file in GitHub or in group chats.
+• Supabase pauses free projects after a week of low activity. Check your dashboard the day before your defense.
+• Use the checklist in Section 10 before submitting.

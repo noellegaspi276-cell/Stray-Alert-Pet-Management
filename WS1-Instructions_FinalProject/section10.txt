@@ -1,0 +1,17 @@
+SECTION 10
+Before you submit: checklist
+Tick these off as you go. Your ticks are saved in this browser only.
+
+ Database project exported to database/db_project.sql and converted to supabase_schema.sql; major table has 5+ editable columns and 15+ realistic rows.
+ List, search, filter, and detail view work (FR1–FR3).
+ Add, Edit, and Delete work without a page reload (FR4–FR6).
+ Bad input is rejected in the browser and by the API when called directly (FR7, SR3).
+ Loading, empty, error, and success messages all appear when expected (FR8).
+ App is usable at 360 px wide and with the keyboard only (FR9–FR10).
+ Every query uses $1, $2 placeholders; no string-built SQL (SR1).
+ .env is ignored; .env.example is committed (SR2).
+ Your data is in Supabase, the ID counters are reset, and the row counts match your Database project.
+ Both Vercel projects (client and server) deploy green, and the live URL does full CRUD.
+ Refreshing a deep link (e.g. /items/3) still loads the app.
+ README has all parts from Section 7, including the live URL.
+ Every member has commits and has written their reflection

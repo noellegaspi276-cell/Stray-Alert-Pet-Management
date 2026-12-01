@@ -1,0 +1,18 @@
+SECTION 9
+Rubric (100 points)
+Criterion	Excellent (100%)	Proficient (75%)	Developing (50%)	Beginning (25%)
+CRUD functionality
+30 pts · FR1–FR6	All 6 work on the live site, lookups shown by name, list updates without reload.	All work; minor issues (e.g. reload needed, IDs shown instead of names).	3–4 of FR1–FR6 work.	Read only, or mostly broken.
+Validation & feedback
+10 pts · FR7–FR8	Same rules in browser and server; field-level messages; loading/empty/error/success states.	Both sides validate; some states missing.	Browser-only or server-only validation.	No validation; errors crash or blank the page.
+Security
+15 pts · SR1–SR7	All 7 met and explained in the defense.	SR1–SR3 met; one or two minor gaps.	Placeholders used but secrets or validation missing.	String-built SQL or credentials in the repo.
+Hosting
+15 pts	Live URL on Vercel works during defense with the Supabase database; README explains setup and env variables.	Live and working; setup notes thin.	Front end live but API or DB not connected.	Not deployed (localhost demo only).
+UI/UX & responsiveness
+10 pts · FR9–FR10	Consistent with Week 14 style guide; clean at 360 px and desktop; keyboard and labels OK.	Looks good; small layout or accessibility issues.	Works but hard to use on mobile.	Unstyled or broken layout.
+Code & repository
+10 pts	Clear components, single api.js, complete README, db_project.sql, commits from every member.	Organized; README missing one or two parts.	Works but messy; README minimal.	Disorganized; no README.
+Defense
+10 pts	Smooth demo, every member explains code, live change done.	Good demo; one member unsure.	Demo issues; shallow answers.	Cannot explain the code.
+Late submissions follow the course policy in the syllabus. Copied projects or code no member can explain receive no credit for the affected criteria.

@@ -1,0 +1,27 @@
+SECTION 3
+
+Functional requirements
+
+Each requirement has an ID. The rubric and the defense refer to these IDs.
+
+
+
+&#x09;																
+
+&#x09;	
+
+|ID|Requirement|Done when…|
+|-|-|-|
+|FR1 Read (list)|Show all records in a table or cards, newest first.|Page loads data from the API; lookup names shown instead of IDs.|
+|FR2 Search /filter|A search box and at least one filter (e.g. by category or status).|List updates as the user types or selects;"No results" message when nothing matches.|
+|FR3 Read (detail)|View one record with all its columns.|Uses GET /api/<table>/:id; a missing ID shows a friendly "not found" message.|
+|FR4 Create|An Add form for every editable column.|New row appears in the list without a page reload; success message shown.|
+|FR5 Update|An Edit form, pre-filled with the current values.|Changes are saved with PUT and appear in the list immediately.|
+|FR6 Delete|Delete with a confirmation step.|Row disappears after confirming; cancelling changes nothing.|
+|FR7 Validation|Same rules in the browser and on the server (required fields, lengths, number ranges, valid dates, allowed values).|Bad input shows a message next to the field; the API also rejects it with 400 when called directly.|
+|FR8 Feedback states|Loading, empty, error, and success states.|Stopping the server shows an error message, not a blank page.|
+|FR9 Responsive layout|Usable on a phone and on a laptop.|No sideways scrolling at 360 px; forms and buttons are easy to tap.|
+|FR10 Accessibility basics|Labels on every input, readable contrast, alt on images, works with the keyboard.|You can add a record using only Tab, Enter, and the arrow keys.|
+
+
+

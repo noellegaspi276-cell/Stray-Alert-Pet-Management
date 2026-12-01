@@ -1,0 +1,10 @@
+SECTION 8
+Project defense (Week 18)
+About 12 minutes per group.
+
+Part	Time	What happens
+Live demo	5 min	On the hosted URL: search, view, add (show a validation error first), edit, delete. Show it on a phone-sized screen.
+Code walk-through	3 min	Follow one request from the form to the SQL and back. Each member explains a part they wrote.
+Live change	2 min	The instructor asks for a small change (e.g. a new validation rule or a column in the list). Make it locally and explain how you'd deploy it.
+Q&A	2 min	Questions on security (SR1–SR7), hosting, and design choices. Any member may be asked.
+If the live URL is down at your slot, you may demo on localhost, but you lose the "works live" points in the Hosting criterion. A member who cannot explain any part of the code may receive a lower individual grade than the group.

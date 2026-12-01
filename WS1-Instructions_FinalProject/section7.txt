@@ -1,0 +1,7 @@
+SECTION 7
+Deliverables
+#	Deliverable	Details	Who submits
+1	Live URL	Public link to the hosted app, working until grades are released.	One per group
+2	GitHub repository	Public, or private with the instructor added. Folders: client/, server/, database/ (db_project.sql from MySQL and the converted supabase_schema.sql).	One per group
+3	README.md	App name and purpose · live URL · team and roles · major table structure (columns, types, rules) · API routes table · how to run locally · .env.example variables · changes from the Database project and why · screenshots of list, form, and mobile view.	In the repo
+4	Individual reflection	200–300 words: what you built, the hardest bug and how you fixed it, what you'd do differently, and a percent contribution for each member.	Every member
